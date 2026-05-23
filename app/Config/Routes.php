@@ -11,6 +11,8 @@ $routes->get('/dosen', 'Dosen::index');
 $routes->get('/dosen/profil', 'Dosen::profil');
 
 $routes->get('mahasiswa', 'Mahasiswa::index');
+$routes->get('mahasiswa/create', 'Mahasiswa::create');
+$routes->post('mahasiswa/store', 'Mahasiswa::store');
 $routes->get('/mahasiswa/visi', 'Mahasiswa::visi');
 // $routes->get('/', function () {
 //   return view('home');
