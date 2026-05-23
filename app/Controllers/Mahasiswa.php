@@ -1,0 +1,39 @@
+<?php
+
+namespace App\Controllers;
+
+use App\Controllers\BaseController;
+use App\Models\MahasiswaModel;
+use CodeIgniter\HTTP\ResponseInterface;
+
+
+class Mahasiswa extends BaseController
+{
+    protected MahasiswaModel $model;
+
+    public function __construct()
+    {
+        $this->model = new MahasiswaModel();
+    }
+
+
+    public function index(): string
+    {
+        $keyword = $this->request->getGet('search');
+
+        $data = [
+            'title'      => 'Data Mahasiswa',
+            'keyword'    => $keyword ?? '',
+            'mahasiswa'  => $keyword
+                ? $this->model->search($keyword)
+                : $this->model->getAllSorted(),
+        ];
+
+        return view('mahasiswa', $data);
+    }
+
+    public function visi()
+    {
+        return view('visi');
+    }
+}
