@@ -6,7 +6,6 @@ use App\Controllers\BaseController;
 use App\Models\MahasiswaModel;
 use CodeIgniter\HTTP\ResponseInterface;
 
-
 class Mahasiswa extends BaseController
 {
     protected MahasiswaModel $model;
@@ -16,20 +15,19 @@ class Mahasiswa extends BaseController
         $this->model = new MahasiswaModel();
     }
 
-
     public function index(): string
     {
         $keyword = $this->request->getGet('search');
 
         $data = [
-            'title'      => 'Data Mahasiswa',
-            'keyword'    => $keyword ?? '',
-            'mahasiswa'  => $keyword
+            'title'     => 'Data Mahasiswa',
+            'keyword'   => $keyword ?? '',
+            'mahasiswa' => $keyword
                 ? $this->model->search($keyword)
                 : $this->model->getAllSorted(),
         ];
 
-        return view('mahasiswa', $data);
+        return view('mahasiswa/index', $data);
     }
 
     public function visi()

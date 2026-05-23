@@ -7,10 +7,11 @@ use CodeIgniter\Router\RouteCollection;
  */
 $routes->get('/', 'Home::index');
 $routes->get('/welcome', 'Welcome::index');
-$routes->get('/mahasiswa', 'Mahasiswa::index');
-$routes->get('/mahasiswa/visi', 'Mahasiswa::visi');
 $routes->get('/dosen', 'Dosen::index');
 $routes->get('/dosen/profil', 'Dosen::profil');
+
+$routes->get('mahasiswa', 'Mahasiswa::index');
+$routes->get('/mahasiswa/visi', 'Mahasiswa::visi');
 // $routes->get('/', function () {
 //   return view('home');
 // });
