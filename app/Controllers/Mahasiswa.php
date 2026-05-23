@@ -57,6 +57,51 @@ class Mahasiswa extends BaseController
             ->with('success', 'Data mahasiswa berhasil ditambahkan.');
     }
 
+    public function edit(int $id): string
+    {
+        $mahasiswa = $this->model->find($id);
+
+        if (! $mahasiswa) {
+            throw new \CodeIgniter\Exceptions\PageNotFoundException("Mahasiswa ID $id tidak ditemukan.");
+        }
+
+        return view('mahasiswa/edit', [
+            'title'      => 'Edit Mahasiswa',
+            'mahasiswa'  => $mahasiswa,
+            'validation' => service('validation'),
+        ]);
+    }
+
+    public function update(int $id)
+    {
+        $mahasiswa = $this->model->find($id);
+
+        if (! $mahasiswa) {
+            throw new \CodeIgniter\Exceptions\PageNotFoundException("Mahasiswa ID $id tidak ditemukan.");
+        }
+
+        $data = [
+            'nim'     => $this->request->getPost('nim'),
+            'nama'    => $this->request->getPost('nama'),
+            'jurusan' => $this->request->getPost('jurusan'),
+            'alamat'  => $this->request->getPost('alamat'),
+        ];
+
+        $this->model->setValidationRule(
+            'nim',
+            "required|min_length[5]|max_length[20]|is_unique[mahasiswa.nim,id,{$id}]"
+        );
+
+        if (! $this->model->update($id, $data)) {
+            return redirect()->back()
+                ->withInput()
+                ->with('errors', $this->model->errors());
+        }
+
+        return redirect()->to('/mahasiswa')
+            ->with('success', 'Data mahasiswa berhasil diperbarui.');
+    }
+
     public function visi()
     {
         return view('visi');
