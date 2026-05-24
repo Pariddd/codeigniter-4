@@ -102,6 +102,20 @@ class Mahasiswa extends BaseController
             ->with('success', 'Data mahasiswa berhasil diperbarui.');
     }
 
+    public function delete(int $id)
+    {
+        $mahasiswa = $this->model->find($id);
+
+        if (! $mahasiswa) {
+            throw new \CodeIgniter\Exceptions\PageNotFoundException("Mahasiswa ID $id tidak ditemukan.");
+        }
+
+        $this->model->delete($id);
+
+        return redirect()->to('/mahasiswa')
+            ->with('success', 'Data mahasiswa berhasil dihapus.');
+    }
+
     public function visi()
     {
         return view('visi');
