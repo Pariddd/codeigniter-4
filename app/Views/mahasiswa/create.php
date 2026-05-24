@@ -6,7 +6,7 @@
       <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-3.5 h-3.5">
         <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
       </svg>
-      Kembali ke Data Mahasiswa
+      Mahasiswa
     </a>
     <h1 class="text-xl font-bold text-slate-950 tracking-tight mt-1"><?= esc($title) ?></h1>
   </div>
@@ -56,7 +56,7 @@
           <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider">Alamat</label>
           <span class="text-xs text-slate-400 font-medium italic">Opsional</span>
         </div>
-        <textarea name="alamat" rows="3" placeholder="Tuliskan alamat domisili"
+        <textarea name="alamat" rows="3" placeholder="Tuliskan alamat asal"
           class="w-full border border-slate-200 rounded-lg px-3.5 py-2.5 text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition"><?= old('alamat') ?></textarea>
       </div>
 
